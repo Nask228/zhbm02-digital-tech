@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="kk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ЖБМ 02. Цифрлық технологиялар — дәрістер, бейнесабақтар және презентациялар." />
+    <meta name="theme-color" content="#1d2b6b" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>ЖБМ 02. Цифрлық технологиялар</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Мазмұнға өту</a>
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Тақырыптар тізімі" aria-controls="sidebar" aria-expanded="false"></button>
+      <a class="brand" href="#/" aria-label="Басты бет">
+        <span class="brand-code">ЖБМ 02</span>
+        <span class="brand-name">Цифрлық технологиялар</span>
+      </a>
+      <div class="formula">
+        <output class="namebox" id="nameBox" title="Осы беттің курс картасындағы мекенжайы"></output>
+        <form class="search" id="searchForm" role="search">
+          <label class="fx" for="searchInput" id="fxIcon"></label>
+          <input id="searchInput" type="search" placeholder="Тақырып, термин немесе файл атауы" autocomplete="off" />
+        </form>
+      </div>
+    </header>
+    <div class="layout">
+      <nav class="sidebar" id="sidebar" aria-label="Тақырыптар"></nav>
+      <div class="scrim" id="scrim" hidden></div>
+      <main id="main" tabindex="-1"></main>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

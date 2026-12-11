@@ -1,0 +1,427 @@
+/* ЖБМ 02 — «дәптер мен кесте»: мектеп дәптерінің торы, көк сия, қызыл жиек сызығы */
+:root {
+  --paper: #ffffff;
+  --grid: #d3dcef;
+  --grid-soft: #eef2fa;
+  --line: #c2cbe2;
+  --ink: #1d2b6b;
+  --ink-2: #2f3f8f;
+  --text: #24262c;
+  --muted: #5b6176;
+  --red: #e0312b;
+  --hl: #fff09c;
+  --hover: #f7f9fe;
+
+  --display: 'Unbounded Variable', 'Arial Black', sans-serif;
+  --sans: 'Golos Text Variable', 'Segoe UI', 'Noto Sans', Arial, sans-serif;
+  --mono: Consolas, 'Cascadia Mono', 'Courier New', monospace;
+
+  --topbar: 60px;
+  --side: 296px;
+  --cell: 24px; /* дәптер торының бір көзі */
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--topbar) + 20px); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--text);
+  font-family: var(--sans); font-size: 16px; line-height: 1.6;
+}
+a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+img, video, iframe { max-width: 100%; }
+h1, h2, h3, h4 { margin: 0; line-height: 1.2; color: var(--ink); }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.spacer { flex: 1; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ico { flex-shrink: 0; vertical-align: -3px; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+::selection { background: var(--hl); color: var(--text); }
+
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--ink); color: #fff; padding: 8px 14px; }
+.skip-link:focus { left: 8px; }
+
+/* ── Жоғарғы жол: атау өрісі + формула жолы */
+.topbar {
+  position: sticky; top: 0; z-index: 30; height: var(--topbar);
+  display: flex; align-items: center; gap: 20px; padding: 0 20px;
+  background: var(--paper); border-bottom: 1px solid var(--ink);
+}
+.brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; white-space: nowrap; }
+.brand-code { font-family: var(--display); font-weight: 700; font-size: 19px; color: var(--ink); letter-spacing: -0.01em; transition: color 0.12s; }
+.brand-name { font-size: 15px; color: var(--muted); }
+.brand:hover .brand-code { color: var(--red); }
+.formula { flex: 1; display: flex; max-width: 640px; margin-left: auto; height: 38px; }
+.namebox {
+  width: 92px; flex-shrink: 0; display: grid; place-items: center; border: 1px solid var(--line); border-right: 0;
+  font-family: var(--display); font-size: 13px; font-weight: 500; color: var(--ink); background: var(--grid-soft);
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding: 0 6px;
+}
+.search { flex: 1; display: flex; align-items: center; border: 1px solid var(--line); background: var(--paper); }
+.search:focus-within { border-color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+.fx { display: grid; place-items: center; width: 40px; height: 100%; color: var(--muted); border-right: 1px solid var(--grid); cursor: text; }
+.search input { flex: 1; min-width: 0; height: 100%; border: 0; padding: 0 12px; font: inherit; font-size: 15px; color: var(--text); background: transparent; }
+.search input:focus { outline: none; }
+.icon-btn { border: 1px solid var(--line); background: var(--paper); color: var(--ink); width: 40px; height: 38px; display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }
+.icon-btn:hover { border-color: var(--ink); }
+.menu-btn { display: none; }
+
+/* ── Негізгі макет */
+.layout { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: calc(100vh - var(--topbar)); }
+main { padding: 32px clamp(18px, 4vw, 56px) 96px; width: 100%; max-width: 1220px; outline: none; }
+.scrim { display: none; }
+
+/* Бүйір мәзірі */
+.sidebar {
+  position: sticky; top: var(--topbar); height: calc(100vh - var(--topbar)); overflow-y: auto;
+  border-right: 1px solid var(--grid); background: var(--paper); padding: 18px 0 48px; scrollbar-width: thin;
+}
+.side-links { display: grid; padding: 0 12px 14px; margin-bottom: 8px; border-bottom: 1px solid var(--grid); }
+.side-links a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; text-decoration: none; color: var(--text); font-weight: 500; font-size: 15px; }
+.side-links a:hover { background: var(--grid-soft); }
+.side-links a.active { color: var(--ink); box-shadow: inset 3px 0 0 var(--red); background: var(--grid-soft); }
+.side-group summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
+  padding: 12px 20px 6px; font-weight: 650; font-size: 14.5px; color: var(--ink);
+}
+.side-group summary::-webkit-details-marker { display: none; }
+.side-group summary::after { content: ''; margin-left: auto; width: 7px; height: 7px; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: rotate(45deg); transition: transform 0.2s; }
+.side-group:not([open]) summary::after { transform: rotate(-45deg); }
+.col-letter {
+  font-family: var(--display); font-weight: 600; font-size: 12px; width: 24px; height: 24px; flex-shrink: 0;
+  display: grid; place-items: center; border: 1px solid var(--line); background: var(--grid-soft); color: var(--ink);
+}
+.side-group ol { list-style: none; margin: 0 0 8px; padding: 0; }
+.side-group a {
+  display: grid; grid-template-columns: 30px 1fr; gap: 6px; padding: 6px 20px;
+  text-decoration: none; color: var(--text); font-size: 14px; line-height: 1.4;
+}
+.side-group a:hover { background: var(--grid-soft); }
+.side-group a.active { background: var(--grid-soft); box-shadow: inset 3px 0 0 var(--red); color: var(--ink); font-weight: 600; }
+.addr { font-family: var(--display); font-size: 11.5px; font-weight: 500; color: var(--muted); padding-top: 2px; letter-spacing: 0.02em; }
+.active .addr { color: var(--red); }
+
+/* ── Кнопкалар */
+.btn {
+  display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px; border-radius: 3px;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; font-size: 14px; font-weight: 550;
+  text-decoration: none; white-space: nowrap; cursor: pointer; transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.btn small { font-weight: 400; color: var(--muted); font-size: 12.5px; transition: color 0.12s; }
+.btn:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn:hover small { color: #c9d1f0; }
+.btn:active { transform: translateY(1px); }
+.btn-solid { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn-solid:hover { background: var(--ink-2); }
+.btn-sm { height: 30px; padding: 0 10px; font-size: 13px; }
+
+/* ── Басты бет */
+body[data-page='home'] .layout { grid-template-columns: minmax(0, 1fr); }
+body[data-page='home'] .sidebar { display: none; }
+body[data-page='home'] main { max-width: 1480px; margin: 0 auto; }
+
+.masthead {
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); margin-bottom: 56px;
+  border: 1px solid var(--grid);
+  background-image: linear-gradient(var(--grid-soft) 1px, transparent 1px), linear-gradient(90deg, var(--grid-soft) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  background-position: -1px -1px;
+}
+.masthead h1 { padding: calc(var(--cell) * 2) calc(var(--cell) * 1.5) calc(var(--cell) * 1.5); display: grid; gap: 14px; align-content: end; }
+.mast-code { font-family: var(--display); font-weight: 700; font-size: clamp(64px, 10vw, 148px); line-height: 0.9; letter-spacing: -0.045em; color: var(--ink); }
+.mast-title { font-family: var(--display); font-weight: 400; font-size: clamp(20px, 2.3vw, 30px); letter-spacing: -0.01em; color: var(--ink); }
+.mast-side {
+  border-left: 2px solid var(--red); padding: calc(var(--cell) * 2) calc(var(--cell) * 1.5) calc(var(--cell) * 1.5);
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; background: rgba(255, 255, 255, 0.8);
+}
+.lead { font-size: 17.5px; line-height: 1.6; color: var(--text); max-width: 62ch; }
+.tally { font-size: 15px; color: var(--muted); }
+
+.map-wrap { margin-bottom: 64px; }
+.map-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 16px; }
+.map-head h2, .howto h2 { font-family: var(--display); font-weight: 600; font-size: 25px; letter-spacing: -0.015em; }
+.map-head p { color: var(--muted); font-size: 15px; max-width: 60ch; }
+.map-head b { font-family: var(--display); font-weight: 600; font-size: 13px; color: var(--ink); }
+.map-scroll { overflow-x: auto; border: 1px solid var(--ink); scrollbar-width: thin; }
+.map {
+  display: grid; min-width: 1100px;
+  grid-template-columns: 40px repeat(var(--cols), minmax(170px, 1fr));
+  grid-template-rows: auto repeat(var(--rows), minmax(118px, auto));
+}
+.cell { border-right: 1px solid var(--grid); border-bottom: 1px solid var(--grid); position: relative; min-width: 0; }
+.corner, .rowno, .colhead { background: var(--grid-soft); }
+.rowno { display: grid; place-items: start center; padding-top: 12px; font-family: var(--display); font-size: 12px; color: var(--muted); border-right-color: var(--line); }
+.colhead { display: flex; gap: 10px; align-items: center; padding: 12px 14px; text-decoration: none; color: var(--ink); border-bottom-color: var(--line); }
+.colhead-title { font-weight: 650; font-size: 14.5px; line-height: 1.25; }
+.colhead:hover { background: #e2e8f6; }
+.colhead .col-letter { background: var(--paper); }
+.topic { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; text-decoration: none; color: var(--text); }
+.cell-addr { font-family: var(--display); font-size: 11.5px; color: var(--muted); }
+.cell-title { font-size: 14.5px; line-height: 1.35; font-weight: 500; }
+.topic .marks { margin-top: auto; }
+/* Таңдалған ұяшық: қалың жиек пен толтыру маркері, кестедегідей */
+.topic::after { content: ''; position: absolute; inset: -1px; border: 2px solid var(--ink); opacity: 0; pointer-events: none; }
+.topic::before { content: ''; position: absolute; right: -4px; bottom: -4px; width: 7px; height: 7px; background: var(--ink); border: 1px solid var(--paper); opacity: 0; z-index: 2; }
+.topic:hover, .topic:focus-visible { background: var(--hover); outline: none; z-index: 1; }
+.topic:hover::after, .topic:hover::before, .topic:focus-visible::after, .topic:focus-visible::before { opacity: 1; }
+.topic:hover .cell-addr, .topic:focus-visible .cell-addr { color: var(--red); }
+.blank { background-image: linear-gradient(135deg, transparent 49.6%, var(--grid-soft) 49.6%, var(--grid-soft) 50.4%, transparent 50.4%); }
+
+/* Бет ашылғанда ұяшықтар кезекпен «есептеледі» — сайттағы жалғыз анимация */
+@media (prefers-reduced-motion: no-preference) {
+  .topic { animation: cell-in 0.5s ease-out both; animation-delay: calc(var(--i) * 45ms); }
+  @keyframes cell-in {
+    from { background-color: var(--hl); color: transparent; }
+    55% { background-color: var(--hl); color: var(--text); }
+    to { background-color: transparent; }
+  }
+}
+
+.marks { display: flex; gap: 10px; color: var(--muted); }
+.mark { display: inline-flex; align-items: center; gap: 2px; }
+.mark .ico { width: 16px; height: 16px; }
+.mark small { font-size: 12px; }
+
+.howto ol { list-style: none; counter-reset: step; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
+.howto li { counter-increment: step; padding: 16px 20px 0 0; font-size: 15px; color: var(--muted); }
+.howto li + li { padding-left: 20px; border-left: 1px solid var(--grid); }
+.howto li::before { content: counter(step); display: block; font-family: var(--display); font-weight: 600; font-size: 30px; line-height: 1; color: var(--red); margin-bottom: 10px; }
+.howto b { color: var(--text); font-weight: 600; display: block; }
+
+/* ── Бет тақырыптары */
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); margin-bottom: 22px; }
+.crumbs a { color: var(--muted); }
+.crumbs a:hover { color: var(--ink); }
+.crumbs .ico { width: 14px; height: 14px; }
+.page-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; margin-bottom: 28px; }
+.page-head.plain { display: block; }
+.page-head.plain h1 { margin-bottom: 10px; }
+.big-addr {
+  font-family: var(--display); font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: -0.03em; color: var(--ink);
+  border-right: 2px solid var(--red); min-width: 96px; padding: 4px 18px 8px 0; margin-right: 24px; align-self: stretch;
+}
+.page-head h1 { font-family: var(--display); font-weight: 600; font-size: clamp(24px, 2.9vw, 36px); line-height: 1.18; letter-spacing: -0.02em; max-width: 26ch; }
+.page-head .lead { margin-top: 12px; }
+.kicker { font-size: 15px; color: var(--muted); margin-bottom: 8px; }
+
+.sheet-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--ink); }
+.sheet-tabs a {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; margin-bottom: -1px; font-size: 14.5px; font-weight: 550;
+  text-decoration: none; color: var(--muted); border: 1px solid transparent; border-bottom: 0;
+}
+.sheet-tabs a:hover { color: var(--ink); border-color: var(--grid); background: var(--grid-soft); }
+
+/* ── Тақырып блоктары */
+.block { padding: 36px 0 8px; }
+.block + .block { border-top: 1px solid var(--grid); margin-top: 28px; }
+.block-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.block-head h2 { display: flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 650; }
+.block-head h2 .ico { width: 22px; height: 22px; color: var(--red); }
+
+.tabs { display: flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.tab { border: 0; background: var(--paper); font: inherit; font-size: 14px; font-weight: 550; padding: 7px 14px; cursor: pointer; color: var(--muted); }
+.tab + .tab { border-left: 1px solid var(--line); }
+.tab:hover { color: var(--ink); background: var(--grid-soft); }
+.tab[aria-selected='true'] { background: var(--ink); color: #fff; }
+
+.video-grid { display: grid; gap: 22px; }
+.video-grid.multi { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.video { margin: 0; }
+.video video { width: 100%; max-height: 72vh; display: block; background: #000; aspect-ratio: 16 / 9; }
+.video figcaption { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--grid); font-size: 14.5px; font-weight: 550; }
+.video figcaption a { display: inline-flex; gap: 6px; align-items: center; font-weight: 400; color: var(--muted); white-space: nowrap; text-decoration: none; }
+.video figcaption a:hover { color: var(--ink); text-decoration: underline; }
+
+/* Дәріс */
+.lecture-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 40px; align-items: start; }
+.lecture-layout:has(.toc[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.toc { position: sticky; top: calc(var(--topbar) + 20px); max-height: calc(100vh - var(--topbar) - 40px); overflow-y: auto; font-size: 13.5px; scrollbar-width: thin; border-top: 2px solid var(--ink); padding-top: 12px; }
+.toc-title { font-weight: 650; color: var(--ink); margin-bottom: 8px; font-size: 14px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc li { border-bottom: 1px solid var(--grid-soft); }
+.toc a { display: block; padding: 5px 0; color: var(--muted); text-decoration: none; line-height: 1.35; }
+.toc a:hover { color: var(--ink); }
+.toc a.here { color: var(--ink); font-weight: 600; box-shadow: inset 2px 0 0 var(--red); padding-left: 8px; transition: padding 0.15s; }
+.toc .lvl-3 a.here { padding-left: 16px; }
+.toc .lvl-3 a { padding-left: 12px; }
+.lecture-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+
+.prose { font-size: 17.5px; line-height: 1.7; max-width: 70ch; overflow-wrap: anywhere; hyphens: auto; }
+.prose > :first-child { margin-top: 0; }
+.prose p { margin: 0 0 1em; }
+.prose h1 { font-size: 1.45em; font-weight: 700; margin: 1.4em 0 0.6em; letter-spacing: -0.01em; }
+.prose h2 { font-size: 1.25em; font-weight: 700; margin: 1.6em 0 0.6em; }
+.prose h3 { font-size: 1.08em; font-weight: 650; margin: 1.6em 0 0.5em; }
+.prose h4 { font-size: 1em; font-weight: 650; margin: 1.2em 0 0.4em; }
+.prose h1 + h3, .prose h3 + h3 { margin-top: 0.4em; }
+.prose ul, .prose ol { padding-left: 1.4em; margin: 0 0 1.1em; }
+.prose li { margin: 0.3em 0; padding-left: 0.2em; }
+.prose ul li::marker { color: var(--red); }
+.prose ol li::marker { color: var(--ink); font-weight: 600; }
+.prose strong { font-weight: 650; color: #14161b; }
+.prose img { height: auto; margin: 10px 0; border: 1px solid var(--grid); }
+.prose code { font-family: var(--mono); font-size: 0.86em; color: var(--ink); background: var(--grid-soft); border: 1px solid var(--grid); padding: 0.05em 0.35em; }
+.prose pre { background: var(--ink); color: #eef1fb; padding: 16px 18px; overflow-x: auto; font-size: 14.5px; }
+.prose pre code { background: none; border: 0; color: inherit; }
+.prose mark, .row-text mark { background: var(--hl); color: inherit; padding: 0 1px; }
+.prose a { color: var(--ink-2); }
+
+.table-wrap { overflow-x: auto; margin: 0 0 1.4em; border: 1px solid var(--line); -webkit-overflow-scrolling: touch; }
+.table-wrap table { border-collapse: collapse; width: 100%; font-size: 15px; line-height: 1.5; hyphens: manual; }
+.table-wrap th, .table-wrap td { border-bottom: 1px solid var(--grid); border-right: 1px solid var(--grid); padding: 8px 12px; text-align: left; vertical-align: top; }
+.table-wrap tr > :last-child { border-right: 0; }
+.table-wrap tbody tr:last-child > * { border-bottom: 0; }
+.prose .table-wrap tr:first-child > * { background: var(--grid-soft); font-weight: 650; color: var(--ink); }
+.prose .table-wrap p { margin: 0; }
+
+/* PDF және презентация */
+.doc { border: 1px solid var(--line); margin-bottom: 22px; }
+.doc-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 10px 14px; background: var(--grid-soft); border-bottom: 1px solid var(--line); }
+.doc-bar b { font-weight: 650; color: var(--ink); }
+.pdf-frame { width: 100%; height: min(82vh, 920px); border: 0; display: block; background: #e8ebf3; }
+.pdf-tile { display: grid; justify-items: center; gap: 6px; padding: 32px 16px; text-align: center; text-decoration: none; color: var(--ink); }
+.pdf-tile .ico { width: 40px; height: 40px; color: var(--red); }
+.pdf-tile b { font-size: 17px; }
+.pdf-tile small { color: var(--muted); overflow-wrap: anywhere; }
+.slides { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); overflow: hidden; }
+.slide { display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 14px 16px 16px; font-size: 14.5px; line-height: 1.5; border-right: 1px solid var(--grid); border-bottom: 1px solid var(--grid); margin: 0 -1px -1px 0; }
+.slide-no { font-family: var(--display); font-weight: 600; font-size: 13px; color: var(--red); padding-top: 2px; }
+.slide h4 { font-size: 15px; font-weight: 650; margin-bottom: 6px; }
+.slide ul { margin: 0; padding-left: 1.1em; color: var(--muted); }
+.slide li { margin: 2px 0; }
+
+/* Файлдар кестесі */
+.files { width: 100%; border-collapse: collapse; border-top: 1px solid var(--ink); }
+.files td { padding: 12px 10px; border-bottom: 1px solid var(--grid); vertical-align: middle; }
+.files tr:hover td { background: var(--hover); }
+.f-ico { width: 40px; color: var(--ink); }
+.f-name b { display: block; font-weight: 600; }
+.f-name small { display: block; color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; }
+.f-size { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.f-act { text-align: right; width: 1%; }
+
+.pager { display: grid; grid-template-columns: 1fr 1fr; margin-top: 48px; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--grid); }
+.pager a { display: grid; gap: 4px; padding: 18px 20px; text-decoration: none; color: var(--text); font-weight: 550; line-height: 1.35; }
+.pager .next { text-align: right; border-left: 1px solid var(--grid); }
+.pager small { display: inline-flex; align-items: center; gap: 4px; font-size: 13.5px; font-weight: 400; color: var(--muted); }
+.pager .next small { justify-content: flex-end; }
+.pager a:hover { background: var(--grid-soft); }
+.pager a:hover span { color: var(--ink); }
+
+/* ── Тізімдер (бөлім, іздеу) */
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.row a {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 16px; align-items: start;
+  padding: 18px 8px 18px 0; border-bottom: 1px solid var(--grid); text-decoration: none; color: var(--text);
+}
+.row a:hover { background: var(--hover); }
+.row-addr { font-family: var(--display); font-weight: 600; font-size: 17px; color: var(--ink); padding-left: 4px; }
+.row a:hover .row-addr { color: var(--red); }
+.row-main { display: grid; gap: 6px; }
+.row-title { font-weight: 650; font-size: 17px; color: var(--ink); line-height: 1.35; }
+.row-text { color: var(--muted); font-size: 15px; line-height: 1.55; max-width: 75ch; }
+.row .marks { padding-top: 4px; }
+
+.filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin-bottom: 18px; }
+.field { display: grid; gap: 4px; font-size: 13.5px; color: var(--muted); }
+.field.grow { flex: 1 1 280px; }
+.field input, .field select { height: 40px; border: 1px solid var(--line); border-radius: 3px; padding: 0 12px; font: inherit; font-size: 15px; color: var(--text); background: var(--paper); }
+.field input:focus, .field select:focus { outline: none; border-color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+.result-info { color: var(--muted); font-size: 15px; margin: 6px 0 14px; }
+.seg { display: flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+.seg button { display: inline-flex; align-items: center; gap: 6px; height: 38px; border: 0; background: var(--paper); padding: 0 12px; font: inherit; font-size: 14px; font-weight: 550; color: var(--muted); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button small { color: var(--muted); font-weight: 400; }
+.seg button:hover { color: var(--ink); background: var(--grid-soft); }
+.seg button[aria-pressed='true'] { background: var(--ink); color: #fff; }
+.seg button[aria-pressed='true'] small { color: #c9d1f0; }
+
+.sheet { border-color: var(--ink); }
+.mat-table td, .mat-table th { vertical-align: middle; }
+.mat-table thead th { background: var(--grid-soft); color: var(--ink); font-weight: 650; font-size: 13.5px; position: sticky; top: 0; border-bottom-color: var(--line); }
+.mat-table tbody tr:hover td { background: var(--hover); }
+.m-type { white-space: nowrap; color: var(--ink); }
+.m-type .ico { margin-right: 6px; }
+.m-type span { font-size: 13.5px; }
+.m-name { min-width: 240px; overflow-wrap: anywhere; font-weight: 500; }
+.m-topic { min-width: 220px; }
+.m-topic a { text-decoration: none; display: grid; grid-template-columns: 30px 1fr; gap: 4px; }
+.m-topic a:hover { text-decoration: underline; }
+.m-size { white-space: nowrap; color: var(--muted); }
+.m-act { width: 1%; }
+
+.empty { padding: 72px 0; max-width: 56ch; }
+.empty .big-addr { border: 0; font-size: 72px; color: var(--red); padding: 0; margin: 0 0 16px; }
+.empty h1 { font-family: var(--display); font-weight: 600; font-size: 30px; margin-bottom: 12px; }
+.empty p { color: var(--muted); margin-bottom: 24px; }
+
+/* ── Адаптив */
+@media (max-width: 1180px) {
+  .lecture-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .toc { position: static; max-height: none; }
+  .toc ol { max-height: 240px; overflow-y: auto; columns: 2; column-gap: 24px; }
+  .toc li { break-inside: avoid; }
+}
+@media (max-width: 960px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .menu-btn { display: grid; }
+  .sidebar {
+    position: fixed; top: var(--topbar); left: 0; bottom: 0; width: min(330px, 88vw); height: auto; z-index: 40;
+    transform: translateX(-102%); transition: transform 0.22s ease; border-right: 1px solid var(--ink);
+  }
+  body[data-page='home'] .sidebar { display: block; }
+  .menu-open .sidebar { transform: none; }
+  .scrim { display: block; position: fixed; inset: var(--topbar) 0 0 0; background: rgba(29, 43, 107, 0.28); z-index: 35; }
+  .scrim[hidden] { display: none; }
+  .masthead { grid-template-columns: minmax(0, 1fr); }
+  .mast-side { border-left: 0; border-top: 2px solid var(--red); padding-top: var(--cell); }
+  .howto ol { grid-template-columns: 1fr 1fr; }
+  .howto li:nth-child(3) { padding-left: 0; border-left: 0; }
+  /* Курс картасы бағандар бойынша тізімге айналады */
+  .map-scroll { overflow: visible; border: 0; }
+  .map { display: block; min-width: 0; columns: 2; column-gap: 24px; }
+  .corner, .rowno, .blank { display: none; }
+  .colhead { margin-top: 18px; border: 1px solid var(--ink); break-after: avoid; break-inside: avoid; }
+  .colhead:first-of-type { margin-top: 0; }
+  .topic { border-left: 1px solid var(--grid); break-inside: avoid; }
+}
+@media (max-width: 640px) {
+  :root { --topbar: 56px; }
+  .topbar { gap: 8px; padding: 0 10px; }
+  .brand-name, .namebox { display: none; }
+  .brand-code { font-size: 16px; }
+  main { padding: 20px 16px 72px; }
+  .masthead h1 { padding: 28px 18px 20px; }
+  .mast-side { padding: 20px 18px 22px; }
+  .lead { font-size: 16.5px; }
+  .map { columns: 1; }
+  .howto ol { grid-template-columns: 1fr; }
+  .howto li, .howto li + li { padding: 14px 0; border-left: 0; border-bottom: 1px solid var(--grid); }
+  .page-head { grid-template-columns: minmax(0, 1fr); }
+  .big-addr { border-right: 0; border-bottom: 2px solid var(--red); justify-self: start; min-width: 0; font-size: 34px; padding: 0 0 8px; margin: 0 0 14px; }
+  .sheet-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .sheet-tabs a { padding: 9px 12px; white-space: nowrap; }
+  .prose { font-size: 16.5px; }
+  .toc ol { columns: 1; }
+  .row a { grid-template-columns: 44px minmax(0, 1fr); }
+  .row .marks { grid-column: 2; }
+  .row-addr { font-size: 15px; }
+  .files tr { display: grid; grid-template-columns: 34px 1fr; padding: 10px 0; border-bottom: 1px solid var(--grid); }
+  .files td { border: 0; padding: 2px 0; }
+  .f-size { grid-column: 2; }
+  .f-act { grid-column: 2; text-align: left; width: auto; padding-top: 8px; }
+  .pager { grid-template-columns: 1fr; }
+  .pager .next { text-align: left; border-left: 0; border-top: 1px solid var(--grid); }
+  .pager .next small { justify-content: flex-start; }
+  .pdf-frame { height: 65vh; }
+  .doc-bar .spacer { display: none; }
+}
+
+@media print {
+  .topbar, .sidebar, .crumbs, .sheet-tabs, .pager, #videos, #slides, #pdfs, #files, .toc, .lecture-tools, .tabs { display: none !important; }
+  .layout { display: block; }
+  main { padding: 0; max-width: none; }
+  .block { padding: 0; }
+  .prose { max-width: none; font-size: 12pt; }
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+*.log
+# Локальный отчёт по исходным файлам: в нём имена исходных файлов, включая имена авторов
+CONTENT-REPORT.md

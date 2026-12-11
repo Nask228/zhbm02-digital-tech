@@ -1,0 +1,918 @@
+{
+ "course": {
+  "title": "ЖБМ 02. Цифрлық технологиялар",
+  "subtitle": "Ақпараттық-коммуникациялық технологиялар, офистік бағдарламалар, электрондық үкімет, цифрландыру, жасанды интеллект және IT стартап бойынша дәрістер, бейнесабақтар мен презентациялар."
+ },
+ "sections": [
+  {
+   "id": "akt",
+   "title": "АКТ негіздері",
+   "icon": "💻",
+   "desc": "Компьютердің аппараттық және бағдарламалық жабдықтамасы, ақпаратты құқықтық қорғау."
+  },
+  {
+   "id": "office",
+   "title": "Офистік бағдарламалар",
+   "icon": "📄",
+   "desc": "MS Word, Excel, Access және PowerPoint бағдарламаларымен жұмыс."
+  },
+  {
+   "id": "egov",
+   "title": "Электрондық үкімет және бұлт",
+   "icon": "🏛️",
+   "desc": "eGov порталы, ЭЦҚ, сертификаттар және Google Drive бұлттық сервисі."
+  },
+  {
+   "id": "digital",
+   "title": "Цифрландыру",
+   "icon": "🌐",
+   "desc": "Қазақстандағы және әлемдегі цифрландыру үрдістері, Smart City, әлеуметтік желілер."
+  },
+  {
+   "id": "ai",
+   "title": "Жасанды интеллект",
+   "icon": "🤖",
+   "desc": "Жасанды интеллектпен жұмыс, нейрондық желілер және олардың жіктелуі."
+  },
+  {
+   "id": "startup",
+   "title": "IT Startup",
+   "icon": "🚀",
+   "desc": "IT стартапты іске қосу, өнімді жылжыту және маркетингтік жарнама."
+  }
+ ],
+ "topics": [
+  {
+   "slug": "akt-hardware-software",
+   "section": "akt",
+   "title": "АК-технологиялардың аппараттық және бағдарламалық жабдықтамасы",
+   "summary": "«АК-технологиялардың аппараттық және бағдарламалық жабдықтамасы қолданады» ДӘРІС 1. Ақпараттық-коммуникациялық технологиялар туралы түсінік Ақпараттық-коммуникациялық технологиялар (АКТ) — ақпаратты жинауға, тіркеуге,…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Дәріс",
+     "url": "files/akt/akt-hardware-software/lecture-1.docx",
+     "name": "«АК-технологиялардың аппараттық және бағдарламалық жабдықтамасы қолданады».docx",
+     "size": "42 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ",
+     "url": "files/akt/akt-hardware-software/video-2.mp4",
+     "name": "«АК-технологиялардың аппараттық және бағдарламалық жабдықтамасы қолданады».mp4",
+     "size": "5.4 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация",
+     "url": "files/akt/akt-hardware-software/pptx-3.pptx",
+     "name": "AK_tehnologiyalardyng_apparattykh_zhaene_baghdarlamalykh_zhabdykhtamasy.pptx",
+     "size": "4.6 МБ",
+     "ext": "pptx",
+     "slides": 10
+    }
+   ]
+  },
+  {
+   "slug": "legal-protection",
+   "section": "akt",
+   "title": "Ақпаратты құқықтық қорғау",
+   "summary": "АҚПАРАТТЫҚ-АНЫҚТАМАЛЫҚ ЖӘНЕ ИНТЕРАКТИВТІ ВЕБПОРТАЛДАРДЫҢ ҚЫЗМЕТТЕРІН ПАЙДАЛАНУ АҚПАРАТТЫ ҚҰҚЫҚТЫҚ ҚОРҒАУДЫ ПАЙДАЛАНАДЫ Қазіргі цифрлық және ақпараттық қоғамда ақпарат өндіріс, экономика, басқару және күнделікті өмір…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Дәріс",
+     "url": "files/akt/legal-protection/lecture-1.docx",
+     "name": "АҚПАРАТТЫ ҚҰҚЫҚТЫҚ ҚОРҒАУДЫ ПАЙДАЛАНАДЫ.docx",
+     "size": "18 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ",
+     "url": "files/akt/legal-protection/video-2.mp4",
+     "name": "Ақпаратты құқықтық қорғау.mp4",
+     "size": "22.7 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация",
+     "url": "files/akt/legal-protection/pptx-3.pptx",
+     "name": "Ақпаратты құқықтық қорғау.pptx",
+     "size": "417 КБ",
+     "ext": "pptx",
+     "slides": 17
+    }
+   ]
+  },
+  {
+   "slug": "word-documents",
+   "section": "office",
+   "title": "MS Word: мәтіндік құжаттарды дайындау технологиясы",
+   "summary": "«MS Word мәтіндік құжаттарды дайындау технологиясы, құжат мәтінін теру, құжатты экранда көрсетуді біледі.» ДӘРІС 1. Microsoft Word бағдарламасы туралы жалпы түсінік Microsoft Word — мәтіндік құжаттарды құруға, мәтін…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Дәріс",
+     "url": "files/office/word-documents/lecture-1.docx",
+     "name": "«MS Word мәтіндік құжаттарды дайындау технологиясы, құжат мәтінін теру, құжатты экранда көрсетуді біледі.».docx",
+     "size": "43 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ",
+     "url": "files/office/word-documents/video-2.mp4",
+     "name": "«MS Word мәтіндік құжаттарды дайындау технологиясы, құжат мәтінін теру, құжатты экранда көрсетуді біледі.».mp4",
+     "size": "3.5 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация",
+     "url": "files/office/word-documents/pptx-3.pptx",
+     "name": "MS-Word-maetindik-khuzhattardy-dajyndau-tehnologiyasy.pptx",
+     "size": "3.4 МБ",
+     "ext": "pptx",
+     "slides": 10
+    }
+   ]
+  },
+  {
+   "slug": "word-tables",
+   "section": "office",
+   "title": "Microsoft Word-та кестелерді сызу және форматтау",
+   "summary": "Тақырыбы: Microsoft Word бағдарламасында кестелерді сызу және форматтау. Кесте сызу тәсілдері. Кестелерді форматтау тәсілдерін пайдалану. Microsoft Word бағдарламасындағы кестелер туралы жалпы түсінік Microsoft Word –…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Дәріс",
+     "url": "files/office/word-tables/lecture-1.docx",
+     "name": "Microsoft Word бағдарламасында кестелерді сызу және форматтау. Кесте сызу тәсілдері. Кестелерді форматтау тәсілдерін пайдалану..docx",
+     "size": "25 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ",
+     "url": "files/office/word-tables/video-2.mp4",
+     "name": "Microsoft Word бағдарламасында кестелерді сызу және форматтау. Кесте сызу тәсілдері. Кестелерді форматтау тәсілдерін пайдалану..mp4",
+     "size": "4.3 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация",
+     "url": "files/office/word-tables/pptx-3.pptx",
+     "name": "Word-та кестелермен жұмыс 3.pptx",
+     "size": "34 КБ",
+     "ext": "pptx",
+     "slides": 7
+    }
+   ]
+  },
+  {
+   "slug": "excel-formulas",
+   "section": "office",
+   "title": "Excel: экономикалық ақпаратты өңдеу, формулалар және адресация",
+   "summary": "ЛЕКЦИЯ №10 Тақырыбы: Excel. Экономикалық ақпаратты өңдеу. Формулалар енгізу. Ұяшықтардың абсолютті және салыстырмалы адресациясын пайдалану Лекцияның мақсаты Microsoft Excel бағдарламасында экономикалық ақпараттарды…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Дәріс №10",
+     "url": "files/office/excel-formulas/lecture-1.docx",
+     "name": "ЛЕКЦИЯ 10 такырып.docx",
+     "size": "46 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "lecture",
+     "title": "Дәріс (қысқа нұсқа)",
+     "url": "files/office/excel-formulas/lecture-2.docx",
+     "name": "Excel. Экономикалық ақпаратты өңдеу. Формулалар енгізу. Ұяшықтардың абсолютті және салыстырмалы адресациясын пайдалану.docx",
+     "size": "29 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ",
+     "url": "files/office/excel-formulas/video-3.mp4",
+     "name": "Excel. Экономикалық ақпаратты өңдеу. Формулалар енгізу. Ұяшықтардың абсолютті және салыстырмалы адресациясын пайдалану.mp4",
+     "size": "7.5 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация",
+     "url": "files/office/excel-formulas/pptx-4.pptx",
+     "name": "Excel_presentation.pptx",
+     "size": "65 КБ",
+     "ext": "pptx",
+     "slides": 11
+    }
+   ]
+  },
+  {
+   "slug": "excel-ai",
+   "section": "office",
+   "title": "Excel және жасанды интеллект (реферат)",
+   "summary": "____________________________________________ (оқу орнының атауы) РЕФЕРАТ Тақырыбы: MS Excel электронды кестелеріндегі жұмыс негіздері және жасанды интеллектпен жұмыс істеуді үйрену Орындаған: ____________________…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Реферат",
+     "url": "files/office/excel-ai/lecture-1.docx",
+     "name": "Реферат_Excel_және_ЖИ_жақсартылған.docx",
+     "size": "118 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "pdf",
+     "title": "Реферат (PDF)",
+     "url": "files/office/excel-ai/pdf-2.pdf",
+     "name": "Реферат_Excel_және_ЖИ_жақсартылған.pdf",
+     "size": "233 КБ",
+     "ext": "pdf",
+     "pages": 11
+    },
+    {
+     "type": "pdf",
+     "title": "Презентация (PDF)",
+     "url": "files/office/excel-ai/pdf-3.pdf",
+     "name": "Презентация_Excel_және_ЖИ.pdf",
+     "size": "220 КБ",
+     "ext": "pdf",
+     "pages": 7
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ: Excel + жасанды интеллект",
+     "url": "files/office/excel-ai/video-4.mp4",
+     "name": "Excel және жасанды интеллект.mp4",
+     "size": "4.4 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ (телефон форматы)",
+     "url": "files/office/excel-ai/video-5.mp4",
+     "name": "Excel және жасанды интеллект (вертикаль).mp4",
+     "size": "3.9 МБ",
+     "ext": "mp4"
+    }
+   ]
+  },
+  {
+   "slug": "access-automation",
+   "section": "office",
+   "title": "MS Access: деректер базасында ақпаратты өңдеуді автоматтандыру",
+   "summary": "Тақырыбы: MS Access. Деректер базасын басқару жүйесінде ақпаратты өңдеуді автоматтандыру MS Access — Microsoft компаниясы жасаған деректер базасын басқару жүйесі (ДББЖ). Бұл бағдарлама ақпаратты сақтау, өңдеу, іздеу…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Дәріс",
+     "url": "files/office/access-automation/lecture-1.docx",
+     "name": "MS Access. Деректер базасын басқару жүйесінде ақпаратты өңдеуді автоматтандыру.docx",
+     "size": "36 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ",
+     "url": "files/office/access-automation/video-2.mp4",
+     "name": "MS Access. Деректер базасын басқару жүйесінде ақпаратты өңдеуді автоматтандыру.mp4",
+     "size": "9.5 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pdf",
+     "title": "Презентация (PDF)",
+     "url": "files/office/access-automation/pdf-3.pdf",
+     "name": "MS Access ақпаратты өңдеуді автоматтандыру.pdf",
+     "size": "945 КБ",
+     "ext": "pdf",
+     "pages": 8
+    }
+   ]
+  },
+  {
+   "slug": "access-forms",
+   "section": "office",
+   "title": "MS Access: формалар (Forms)",
+   "summary": "",
+   "items": [
+    {
+     "type": "pdf",
+     "title": "Дәріс (PDF)",
+     "url": "files/office/access-forms/pdf-1.pdf",
+     "name": "MS Access Формалар (Forms).pdf",
+     "size": "104 КБ",
+     "ext": "pdf",
+     "pages": 4
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ",
+     "url": "files/office/access-forms/video-2.mp4",
+     "name": "MS Access Формалар (Forms).mp4",
+     "size": "6.2 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация",
+     "url": "files/office/access-forms/pptx-3.pptx",
+     "name": "Access_forms_presentation.pptx",
+     "size": "82 КБ",
+     "ext": "pptx",
+     "slides": 12
+    }
+   ]
+  },
+  {
+   "slug": "powerpoint",
+   "section": "office",
+   "title": "MS PowerPoint-та компьютерлік презентация дайындау",
+   "summary": "",
+   "items": [
+    {
+     "type": "pdf",
+     "title": "Дәріс (PDF)",
+     "url": "files/office/powerpoint/pdf-1.pdf",
+     "name": "MS PowerPoint-та компьютерлік презентация дайындау және презентация ұйымдастыруд.pdf",
+     "size": "225 КБ",
+     "ext": "pdf",
+     "pages": 6
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ",
+     "url": "files/office/powerpoint/video-2.mp4",
+     "name": "MS PowerPoint-та компьютерлік.mp4",
+     "size": "5.1 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация",
+     "url": "files/office/powerpoint/pptx-3.pptx",
+     "name": "PowerPoint_presentation (1).pptx",
+     "size": "86 КБ",
+     "ext": "pptx",
+     "slides": 10
+    }
+   ]
+  },
+  {
+   "slug": "egov-references",
+   "section": "egov",
+   "title": "eGov электрондық үкіметіндегі анықтама түрлері және онлайн сұрау",
+   "summary": "eGov электронды үкіметіндегі анықтама түрлері және онлайн сұрау Электронды үкімет (eGov) – Қазақстан Республикасының азаматтарына мемлекеттік қызметтерді интернет арқылы алуға мүмкіндік беретін ақпараттық жүйе. Оның…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Дәріс",
+     "url": "files/egov/egov-references/lecture-1.docx",
+     "name": "eGov электронды үкіметіндегі анықтама түрлері және онлайн сұрау.docx",
+     "size": "29 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ",
+     "url": "files/egov/egov-references/video-2.mp4",
+     "name": "eGov электронды үкіметіндегі анықтама түрлері және онлайн сұрау.mp4",
+     "size": "6.0 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация",
+     "url": "files/egov/egov-references/pptx-3.pptx",
+     "name": "eGov анықтама түрлері және онлайн сұрау.pptx",
+     "size": "165 КБ",
+     "ext": "pptx",
+     "slides": 9
+    }
+   ]
+  },
+  {
+   "slug": "egov-eds-remote",
+   "section": "egov",
+   "title": "eGov электрондық үкіметі. ЭЦҚ-ны қашықтан алу",
+   "summary": "Egov электрондық үкіметі. ЭЦҚ-ны қашықтан алу Қазіргі заманда ақпараттық технологиялар қарқынды дамып келеді. Мемлекеттік қызметтерді алу үшін бұрын халық мекемелерге барып, ұзақ уақыт кезекте тұратын. Ал қазіргі…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Дәріс",
+     "url": "files/egov/egov-eds-remote/lecture-1.docx",
+     "name": "Egov электрондық үкіметі. ЭЦҚ-ны қашықтан алу.docx",
+     "size": "22 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ",
+     "url": "files/egov/egov-eds-remote/video-2.mp4",
+     "name": "Egov электрондық үкіметі. ЭЦҚ-ны қашықтан алу.mp4",
+     "size": "5.0 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация",
+     "url": "files/egov/egov-eds-remote/pptx-3.pptx",
+     "name": "ЭЦҚ-ны қашықтан алу.pptx",
+     "size": "820 КБ",
+     "ext": "pptx",
+     "slides": 7
+    }
+   ]
+  },
+  {
+   "slug": "eds-certificate",
+   "section": "egov",
+   "title": "Электрондық цифрлық қолтаңба және сертификатты қолдану",
+   "summary": "Электрондық цифрлық қолтаңба және сертификатты қолдану Қазіргі таңда ақпараттық технологиялар күнделікті өміріміздің маңызды бөлігіне айналды. Көптеген мемлекеттік қызметтер, құжат айналымы, төлемдер мен келісімшарттар…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Дәріс",
+     "url": "files/egov/eds-certificate/lecture-1.docx",
+     "name": "Электрондық цифрлық қолтаңба және сертификатты қолдану.docx",
+     "size": "20 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ",
+     "url": "files/egov/eds-certificate/video-2.mp4",
+     "name": "Электрондық цифрлық қолтаңба және сертификатты қолдану.mp4",
+     "size": "4.9 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация",
+     "url": "files/egov/eds-certificate/pptx-3.pptx",
+     "name": "ЭЦҚ және сертификат eGov-та қолдану.pptx",
+     "size": "55 КБ",
+     "ext": "pptx",
+     "slides": 7
+    }
+   ]
+  },
+  {
+   "slug": "google-drive",
+   "section": "egov",
+   "title": "Google Drive бұлттық сервисін қолдану",
+   "summary": "Google Drive бұлттық сервисін қолдану Google Drive – қазіргі ақпараттық технологиялар саласында кеңінен қолданылатын бұлттық сервис. Бұл сервис пайдаланушыларға өздерінің жеке және оқу материалдарын интернет желісінде…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Дәріс",
+     "url": "files/egov/google-drive/lecture-1.docx",
+     "name": "Google Drive бұлттық сервисін қолдану.docx",
+     "size": "23 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ",
+     "url": "files/egov/google-drive/video-2.mp4",
+     "name": "Google Drive бұлттық сервисін қолдану.mp4",
+     "size": "4.0 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация",
+     "url": "files/egov/google-drive/pptx-3.pptx",
+     "name": "Google Drive бұлттық сервисін қолдану.pptx",
+     "size": "73 КБ",
+     "ext": "pptx",
+     "slides": 9
+    }
+   ]
+  },
+  {
+   "slug": "kz-digital-modern",
+   "section": "digital",
+   "title": "Қазақстандағы цифрландыру процесінің заманауи үрдістері",
+   "summary": "Қазақстандағы цифрландыру процесінің заманауи үрдістері Цифрландыру, цифрлық трансформация, электрондық үкімет, жасанды интеллект, үлкен деректер, бұлттық технологиялар, финтех, киберқауіпсіздік, цифрлық теңсіздік,…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Дәріс",
+     "url": "files/digital/kz-digital-modern/lecture-1.docx",
+     "name": "Қазақстандағы цифрландыру процесінің заманауи үрдістері.docx",
+     "size": "58 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ",
+     "url": "files/digital/kz-digital-modern/video-2.mp4",
+     "name": "Қазақстандағы цифрландыру процесінің заманауи үрдістері.mp4",
+     "size": "18.9 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация",
+     "url": "files/digital/kz-digital-modern/pptx-3.pptx",
+     "name": "Kazakhstan_digitalization.pptx",
+     "size": "120 КБ",
+     "ext": "pptx",
+     "slides": 13
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация «Цифрлық Қазақстан · 2026»",
+     "url": "files/digital/kz-digital-modern/pptx-4.pptx",
+     "name": "Цифрлық Қазақстан 2026.pptx",
+     "size": "494 КБ",
+     "ext": "pptx",
+     "slides": 11
+    }
+   ]
+  },
+  {
+   "slug": "kz-digital-current",
+   "section": "digital",
+   "title": "Қазақстанда цифрландыру процесінің ағымдағы үрдістерін зерттеу",
+   "summary": "Қазақстанда цифрландыру процесінің ағымдағы үрдістерін зерттеу Цифрлық трансформация, цифрландыру, Digital Qazaqstan, жасанды интеллект, электрондық үкімет, үлкен деректер, бұлттық технологиялар, финтех, цифрлық…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Дәріс",
+     "url": "files/digital/kz-digital-current/lecture-1.docx",
+     "name": "Қазақстанда цифрландыру процесінің ағымдағы үрдістерін зерттеу.docx",
+     "size": "54 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ: зерттеу",
+     "url": "files/digital/kz-digital-current/video-2.mp4",
+     "name": "Қазақстанда цифрландыру процесінің ағымдағы үрдістерін зерттеу.mp4",
+     "size": "18.5 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ: ағымдағы үрдістерді біледі",
+     "url": "files/digital/kz-digital-current/video-3.mp4",
+     "name": "Қазақстанда цифрландыру процесінің ағымдағы үрдістерін біледі.mp4",
+     "size": "6.0 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pptx",
+     "title": "Зерттеу презентациясы",
+     "url": "files/digital/kz-digital-current/pptx-4.pptx",
+     "name": "Цифрландырудың ағымдағы үрдістері.pptx",
+     "size": "158 КБ",
+     "ext": "pptx",
+     "slides": 11
+    }
+   ]
+  },
+  {
+   "slug": "global-trends",
+   "section": "digital",
+   "title": "Цифрландырудың жаһандық трендтері және халықаралық тәжірибе",
+   "summary": "Цифрландырудың жаһандық трендтері және халықаралық тәжірибе 1. Кіріспе Бұл дәріс цифрландырудың қазіргі жаһандық бағыттарын және әртүрлі елдердің осы салада жинаған тәжірибесін жүйелі түрде таныстырады. Цифрландыру…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Толық дәріс",
+     "url": "files/digital/global-trends/lecture-1.docx",
+     "name": "11_Цифрландырудың жаһандық трендтері және халықаралық тәжірибе дәріс.docx",
+     "size": "30 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "lecture",
+     "title": "Қысқа дәріс",
+     "url": "files/digital/global-trends/lecture-2.docx",
+     "name": "Цифрландырудың жаһандық трендтері және халықаралық тәжірибе.docx",
+     "size": "23 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ 1",
+     "url": "files/digital/global-trends/video-3.mp4",
+     "name": "Цифрландырудың жаһандық трендтері және халықаралық тәжірибе.mp4",
+     "size": "11.9 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ 2",
+     "url": "files/digital/global-trends/video-4.mp4",
+     "name": "Цифрландырудың жаһандық трендтері және халықаралық тәжірибе (2).mp4",
+     "size": "25.6 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация",
+     "url": "files/digital/global-trends/pptx-5.pptx",
+     "name": "Цифрландырудың жаһандық трендтері және халықаралық тәжірибе.pptx",
+     "size": "113 КБ",
+     "ext": "pptx",
+     "slides": 7
+    },
+    {
+     "type": "pdf",
+     "title": "Презентация (PDF)",
+     "url": "files/digital/global-trends/pdf-6.pdf",
+     "name": "11_global-digitalisation-trends.pdf",
+     "size": "629 КБ",
+     "ext": "pdf",
+     "pages": 24
+    }
+   ]
+  },
+  {
+   "slug": "smart-city",
+   "section": "digital",
+   "title": "«Ақылды» қала (Smart City) жобасы",
+   "summary": "«Ақылды» қала (Smart City) жобасы 1-бөлім. Smart City ұғымы және негізгі бағыттары «Ақылды» қала (Smart City) — ақпараттық-коммуникациялық технологиялар мен деректерді пайдалана отырып, қала инфрақұрылымын, қызметтерін…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Дәріс, сұрақтар, тест",
+     "url": "files/digital/smart-city/lecture-1.docx",
+     "name": "«Ақылды» қала (Smart City) жобасы.docx",
+     "size": "17 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ",
+     "url": "files/digital/smart-city/video-2.mp4",
+     "name": "«Ақылды» қала (Smart City) жобасы.mp4",
+     "size": "6.6 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pdf",
+     "title": "Презентация (PDF)",
+     "url": "files/digital/smart-city/pdf-3.pdf",
+     "name": "13_smart-city-lecture.pdf",
+     "size": "480 КБ",
+     "ext": "pdf",
+     "pages": 15
+    }
+   ]
+  },
+  {
+   "slug": "social-content",
+   "section": "digital",
+   "title": "Әлеуметтік желілердегі контент түрлері",
+   "summary": "Әлеуметтік желілердегі контент түрлері Әлеуметтік желілер және контент туралы түсінік Қазіргі уақытта әлеуметтік желілер адамдардың күнделікті өмірінің ажырамас бөлігіне айналды. Олар ақпарат алмасу, қарым-қатынас…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Дәріс",
+     "url": "files/digital/social-content/lecture-1.docx",
+     "name": "Әлеуметтік желілердегі контент түрлері.docx",
+     "size": "24 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ",
+     "url": "files/digital/social-content/video-2.mp4",
+     "name": "Әлеуметтік желілердегі контент түрлері.mp4",
+     "size": "4.8 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация",
+     "url": "files/digital/social-content/pptx-3.pptx",
+     "name": "Әлеуметтік желілердегі контент түрлері.pptx",
+     "size": "108 КБ",
+     "ext": "pptx",
+     "slides": 7
+    }
+   ]
+  },
+  {
+   "slug": "ai-basics",
+   "section": "ai",
+   "title": "Жасанды интеллектпен жұмыс істеуді үйрену",
+   "summary": "ЖАСАНДЫ ИНТЕЛЛЕКТ ПЕН ЖҰМЫС ІСТЕУДІ ҮЙРЕНЕДІ Қазіргі цифрлық дәуірде жасанды интеллект (ЖИ) тек ғылыми-зерттеу зертханаларының шеңберінен шығып, білім беру, медицина, қаржы, өндіріс және күнделікті өмірдің ажырамас…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Дәріс",
+     "url": "files/ai/ai-basics/lecture-1.docx",
+     "name": "ЖАСАНДЫ ИНТЕЛЛЕКТПЕН ЖҰМЫС ІСТЕУДІ  ҮЙРЕНЕДІ.docx",
+     "size": "32 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ",
+     "url": "files/ai/ai-basics/video-2.mp4",
+     "name": "ЖАСАНДЫ ИНТЕЛЛЕКТПЕН ЖҰМЫС ІСТЕУДІ  ҮЙРЕНЕДІ.mp4",
+     "size": "8.6 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация",
+     "url": "files/ai/ai-basics/pptx-3.pptx",
+     "name": "Жасанды интеллектпен жұмыс істеуді үйрену.pptx",
+     "size": "83 КБ",
+     "ext": "pptx",
+     "slides": 10
+    }
+   ]
+  },
+  {
+   "slug": "neural-networks",
+   "section": "ai",
+   "title": "Жасанды нейрондық желілер",
+   "summary": "АҚПАРАТТЫҚ-АНЫҚТАМАЛЫҚ ЖӘНЕ ИНТЕРАКТИВТІ ВЕБПОРТАЛДАРДЫҢ ҚЫЗМЕТТЕРІН ПАЙДАЛАНУ ЖАСАНДЫ НЕЙРОНДЫҚ ЖЕЛІЛЕР Жасанды нейрондық желілер (ЖНЖ) — биологиялық нейрондық желілердің жұмыс істеу принциптеріне негізделген…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Дәріс",
+     "url": "files/ai/neural-networks/lecture-1.docx",
+     "name": "ЖАСАНДЫ НЕЙРОНДЫҚ ЖЕЛІЛЕР.docx",
+     "size": "21 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ",
+     "url": "files/ai/neural-networks/video-2.mp4",
+     "name": "ЖАСАНДЫ НЕЙРОНДЫҚ ЖЕЛІЛЕР.mp4",
+     "size": "12.7 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация",
+     "url": "files/ai/neural-networks/pptx-3.pptx",
+     "name": "Жасанды нейрондық желілер.pptx",
+     "size": "746 КБ",
+     "ext": "pptx",
+     "slides": 21
+    }
+   ]
+  },
+  {
+   "slug": "nn-classification",
+   "section": "ai",
+   "title": "Нейрондық желілерді жіктеу",
+   "summary": "НЕЙРОНДЫҚ ЖЕЛІЛЕРДІ ЖІКТЕУ Қазіргі жасанды интеллект технологияларының қарқынды дамуы ең алдымен жасанды нейрондық желілердің (ЖНЖ) жетілуімен тікелей байланысты. Нейрондық желілер бейнелерді танудан бастап, күрделі…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Дәріс",
+     "url": "files/ai/nn-classification/lecture-1.docx",
+     "name": "НЕЙРОНДЫҚ ЖЕЛІЛЕРДІ ЖІКТЕУ.docx",
+     "size": "31 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ",
+     "url": "files/ai/nn-classification/video-2.mp4",
+     "name": "Нейрондық желілерді жіктеу.mp4",
+     "size": "30.3 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация",
+     "url": "files/ai/nn-classification/pptx-3.pptx",
+     "name": "Нейрондық желілердің жіктелуі.pptx",
+     "size": "67 КБ",
+     "ext": "pptx",
+     "slides": 10
+    }
+   ]
+  },
+  {
+   "slug": "it-startup-launch",
+   "section": "startup",
+   "title": "IT стартапты іске қосу. Қазақстандағы IT Startup",
+   "summary": "IT стартапты іске қосу – қазіргі заманғы ақпараттық технологиялар саласындағы ең маңызды және қарқынды дамып келе жатқан бағыттардың бірі. Стартап дегеніміз – жаңа идеяға негізделген, белгілі бір мәселені шешуге немесе…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Дәріс 1",
+     "url": "files/startup/it-startup-launch/lecture-1.docx",
+     "name": "IT стартапты іске қосу (дәріс 1).docx",
+     "size": "31 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "lecture",
+     "title": "Дәріс 2",
+     "url": "files/startup/it-startup-launch/lecture-2.docx",
+     "name": "IT стартапты іске қосу (дәріс 2).docx",
+     "size": "29 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "pdf",
+     "title": "IT стартапты іске қосу (PDF)",
+     "url": "files/startup/it-startup-launch/pdf-3.pdf",
+     "name": "IT стартапты іске қосу. Қазақстандағы IT Startup.pdf",
+     "size": "125 КБ",
+     "ext": "pdf",
+     "pages": 6
+    },
+    {
+     "type": "pdf",
+     "title": "IT іске қосу: үйренеміз (PDF)",
+     "url": "files/startup/it-startup-launch/pdf-4.pdf",
+     "name": "IT іске қосу. Қазақстандағы IT Startup үйренеді.pdf",
+     "size": "138 КБ",
+     "ext": "pdf",
+     "pages": 6
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ: стартапты іске қосу",
+     "url": "files/startup/it-startup-launch/video-5.mp4",
+     "name": "IT стартапты іске қосу. Қазақстандағы IT Startup.mp4",
+     "size": "3.3 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ: IT Startup үйренеміз",
+     "url": "files/startup/it-startup-launch/video-6.mp4",
+     "name": "IT іске қосу. Қазақстандағы IT Startup үйренеді.mp4",
+     "size": "4.0 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация",
+     "url": "files/startup/it-startup-launch/pptx-7.pptx",
+     "name": "IT_startup_Kazakhstan_presentation.pptx",
+     "size": "52 КБ",
+     "ext": "pptx",
+     "slides": 12
+    }
+   ]
+  },
+  {
+   "slug": "it-startup-ads",
+   "section": "startup",
+   "title": "IT Startup және жарнама. Өнімді жылжыту және маркетингтік жарнама",
+   "summary": "Тақырыбы: IT Startup және жарнама. Өнімді жылжыту және жүзеге асыру жолдары. Маркетингтік жарнама жасауды үйрен IT STARTUP ТУРАЛЫ ЖАЛПЫ ТҮСІНІК Қазіргі таңда ақпараттық технологиялар қоғамның барлық саласында кеңінен…",
+   "items": [
+    {
+     "type": "lecture",
+     "title": "Дәріс",
+     "url": "files/startup/it-startup-ads/lecture-1.docx",
+     "name": "IT Startup және жарнама. Өнімді жылжыту және жүзеге асыру жолдары. Маркетингтік жарнама жасауды үйрен.docx",
+     "size": "27 КБ",
+     "ext": "docx"
+    },
+    {
+     "type": "video",
+     "title": "Бейнесабақ",
+     "url": "files/startup/it-startup-ads/video-2.mp4",
+     "name": "IT Startup және жарнама. Өнімді жылжыту және жүзеге асыру жолдары. Маркетингтік жарнама жасауды үйрен.mp4",
+     "size": "6.4 МБ",
+     "ext": "mp4"
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация",
+     "url": "files/startup/it-startup-ads/pptx-3.pptx",
+     "name": "IT Startup және жарнама.pptx",
+     "size": "88 КБ",
+     "ext": "pptx",
+     "slides": 7
+    },
+    {
+     "type": "pptx",
+     "title": "Презентация (креатив стиль)",
+     "url": "files/startup/it-startup-ads/pptx-4.pptx",
+     "name": "IT_Startup_zhane_zharnama_creative_style.pptx",
+     "size": "54 КБ",
+     "ext": "pptx",
+     "slides": 13
+    }
+   ]
+  }
+ ],
+ "extra": []
+}
