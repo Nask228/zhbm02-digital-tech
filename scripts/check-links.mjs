@@ -61,7 +61,7 @@ for (const t of catalog.topics) {
 for (const i of catalog.extra) exists(i.url, 'қосымша');
 
 // 3. Тақырыпқа қатысы жоқ артық файлдар (ескерту)
-const listed = new Set([...catalog.topics.flatMap((t) => t.items.map((i) => i.url)), ...catalog.extra.map((i) => i.url)]);
+const listed = new Set([...catalog.topics.flatMap((t) => t.items.map((i) => i.url)), ...catalog.extra.map((i) => i.url)].map((u) => u.split('?')[0]));
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
 const orphans = walk(path.join(DIST, 'files'))
   .map((f) => path.relative(DIST, f).split(path.sep).join('/'))

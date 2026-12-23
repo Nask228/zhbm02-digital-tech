@@ -1,13 +1,16 @@
 // Бастапқы «ЖБМ 02» және «Графика» папкаларынан материалдарды сайтқа импорттау.
 // Іске қосу (тек жергілікті компьютерде): npm run import
-// Нәтиже: public/files/**, public/content/*.json, public/search-index.json, src/data/catalog.json, CONTENT-REPORT.md
+// Екі сайттың да материалын жинайды: «ЖБМ 02» (осы папка) және «Графика» (grafika-site/).
+// Нәтиже (әр сайтта): public/files/**, public/content/*.json, public/search-index.json, src/data/catalog.json; жалпы есеп — CONTENT-REPORT.md
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import mammoth from 'mammoth';
 import JSZip from 'jszip';
-import { COURSE, MODULES, SECTIONS, TOPICS, EXTRA } from './manifest.mjs';
+import * as zhbm from './manifest.mjs';
+import * as grafika from './manifest-grafika.mjs';
+import { pdfLectureHtml } from './pdf-lecture.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.resolve(ROOT, process.env.SRC || '..');
@@ -15,9 +18,12 @@ const DIRS = {
   L: 'ЖБМ 02/лекция', P: 'ЖБМ 02/презентация', V: 'ЖБМ 02/ии видео',
   GL: 'Графика/лекция', GP: 'Графика/презентация', GV: 'Графика/видео',
 };
-const PUB = path.join(ROOT, 'public');
-const OUT_FILES = path.join(PUB, 'files');
-const OUT_CONTENT = path.join(PUB, 'content');
+const SITES = [
+  { ...zhbm, name: 'ЖБМ 02', root: ROOT },
+  { ...grafika, name: 'Графика', root: path.join(ROOT, 'grafika-site') },
+];
+// Екі сайтқа ортақ код: негізгісі осы папкада, grafika-site/ ішіне көшіріледі (Render әр сайтты бөлек жинайды)
+const SHARED = ['src/main.js', 'src/style.css', 'src/icons.js', 'scripts/check-links.mjs', 'vite.config.js', 'public/favicon.svg'];
 
 const lost = Object.values(DIRS).filter((d) => !fs.existsSync(path.join(SRC, d)));
 if (lost.length) {
@@ -113,18 +119,11 @@ async function pdfText(abs) {
 const humanSize = (b) => (b > 1048576 ? `${(b / 1048576).toFixed(1)} МБ` : `${Math.max(1, Math.round(b / 1024))} КБ`);
 
 // ── Негізгі цикл
-fs.rmSync(OUT_FILES, { recursive: true, force: true });
-fs.rmSync(OUT_CONTENT, { recursive: true, force: true });
-fs.mkdirSync(OUT_CONTENT, { recursive: true });
-
 const usedHashes = new Map(); // md5 → сайттағы файл
 const usedTextHashes = new Map(); // docx мәтінінің хэші → сайттағы файл
 const docxTextHash = async (abs) =>
   crypto.createHash('md5').update((await mammoth.extractRawText({ path: abs })).value.replace(/\s+/g, ' ').trim()).digest('hex');
-const catalog = { course: COURSE, modules: MODULES, sections: SECTIONS, topics: [], extra: [] };
-const searchIndex = [];
-
-async function processItem(item, slug, section, idx, content, textParts) {
+async function processItem(PUB, item, slug, section, idx, content, textParts) {
   const src = resolveSrc(item.src);
   const ext = path.extname(src.name).toLowerCase();
   const dirRel = `files/${section}/${slug}`;
@@ -132,20 +131,28 @@ async function processItem(item, slug, section, idx, content, textParts) {
   fs.mkdirSync(path.join(PUB, dirRel), { recursive: true });
   fs.copyFileSync(src.abs, path.join(PUB, dirRel, fileName));
   const size = fs.statSync(src.abs).size;
-  usedHashes.set(md5(src.abs), `${dirRel}/${fileName}`);
+  usedHashes.set(md5(src.abs), `${path.relative(ROOT, PUB).replace(/\\/g, '/')}/${dirRel}/${fileName}`);
 
   const meta = {
     type: item.type,
     title: item.title,
-    url: `${dirRel}/${fileName}`,
+    // Нұсқа белгісі: файл ауысқанда браузер ескі көшірмесін көрсетпейді
+    url: `${dirRel}/${fileName}?v=${md5(src.abs).slice(0, 8)}`,
     name: item.name || src.name,
     size: humanSize(size),
     ext: ext.slice(1),
   };
 
   if (item.type === 'lecture') {
-    usedTextHashes.set(await docxTextHash(src.abs), `${dirRel}/${fileName}`);
-    const html = await docxToHtml(src.abs, path.join(PUB, dirRel, `img-${idx + 1}`), `${dirRel}/img-${idx + 1}`);
+    let html;
+    if (ext === '.pdf') {
+      const res = await pdfLectureHtml(src.abs, item.pdf);
+      if (res.lost.length) throw new Error(`PDF мәтіні толық алынбады: ${src.name}\n${res.lost.join('\n')}`);
+      html = res.html;
+    } else {
+      usedTextHashes.set(await docxTextHash(src.abs), `${dirRel}/${fileName}`);
+      html = await docxToHtml(src.abs, path.join(PUB, dirRel, `img-${idx + 1}`), `${dirRel}/img-${idx + 1}`);
+    }
     content.lectures.push({ id: idx, title: item.title, html });
     textParts.push(stripTags(html));
   } else if (item.type === 'pptx') {
@@ -156,36 +163,56 @@ async function processItem(item, slug, section, idx, content, textParts) {
   } else if (item.type === 'pdf') {
     const { pages, text } = await pdfText(src.abs);
     meta.pages = pages;
-    textParts.push(text);
+    if (item.textIn) meta.textIn = item.textIn;
+    else textParts.push(text);
   }
   return meta;
 }
 
-for (const t of TOPICS) {
-  console.log('•', t.title);
-  const content = { lectures: [], slides: [] };
-  const textParts = [];
-  const items = [];
-  for (const [i, item] of t.items.entries()) items.push(await processItem(item, t.slug, t.section, i, content, textParts));
-  fs.writeFileSync(path.join(OUT_CONTENT, `${t.slug}.json`), JSON.stringify(content));
-  const lectureText = content.lectures.map((l) => stripTags(l.html)).join(' ');
-  catalog.topics.push({
-    slug: t.slug,
-    section: t.section,
-    title: t.title,
-    summary: lectureText.slice(0, 220).replace(/\s\S*$/, '') + (lectureText.length > 220 ? '…' : ''),
-    items,
-  });
-  searchIndex.push({ slug: t.slug, text: textParts.join(' ').replace(/\s+/g, ' ') });
+async function buildSite(site) {
+  console.log(`\n── ${site.name}`);
+  const PUB = path.join(site.root, 'public');
+  const OUT_CONTENT = path.join(PUB, 'content');
+  fs.rmSync(path.join(PUB, 'files'), { recursive: true, force: true });
+  fs.rmSync(OUT_CONTENT, { recursive: true, force: true });
+  fs.mkdirSync(OUT_CONTENT, { recursive: true });
+  const catalog = { course: site.COURSE, sections: site.SECTIONS, topics: [], extra: [] };
+  const searchIndex = [];
+
+  for (const t of site.TOPICS) {
+    console.log('•', t.title);
+    const content = { lectures: [], slides: [] };
+    const textParts = [];
+    const items = [];
+    for (const [i, item] of t.items.entries()) items.push(await processItem(PUB, item, t.slug, t.section, i, content, textParts));
+    fs.writeFileSync(path.join(OUT_CONTENT, `${t.slug}.json`), JSON.stringify(content));
+    const lectureText = content.lectures.map((l) => stripTags(l.html)).join(' ');
+    catalog.topics.push({
+      slug: t.slug,
+      section: t.section,
+      title: t.title,
+      summary: lectureText.slice(0, 220).replace(/\s\S*$/, '') + (lectureText.length > 220 ? '…' : ''),
+      items,
+    });
+    searchIndex.push({ slug: t.slug, text: textParts.join(' ').replace(/\s+/g, ' ') });
+  }
+
+  fs.mkdirSync(path.join(site.root, 'src', 'data'), { recursive: true });
+  fs.writeFileSync(path.join(site.root, 'src', 'data', 'catalog.json'), JSON.stringify(catalog, null, 1));
+  fs.writeFileSync(path.join(PUB, 'search-index.json'), JSON.stringify(searchIndex));
+  if (site.root !== ROOT)
+    for (const f of SHARED) {
+      fs.mkdirSync(path.dirname(path.join(site.root, f)), { recursive: true });
+      fs.copyFileSync(path.join(ROOT, f), path.join(site.root, f));
+    }
+  return catalog;
 }
 
-for (const [i, item] of EXTRA.entries()) catalog.extra.push(await processItem(item, 'extra', 'extra', i, { lectures: [], slides: [] }, []));
-
-fs.mkdirSync(path.join(ROOT, 'src', 'data'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'src', 'data', 'catalog.json'), JSON.stringify(catalog, null, 1));
-fs.writeFileSync(path.join(PUB, 'search-index.json'), JSON.stringify(searchIndex));
+const catalogs = [];
+for (const site of SITES) catalogs.push(await buildSite(site));
 
 // ── Толықтық есебі: әр бастапқы файл сайтта бар ма (немесе оның дәл көшірмесі)
+const replaced = new Set(SITES.flatMap((x) => x.REPLACED).map((ref) => md5(resolveSrc(ref).abs)));
 const rows = [];
 let missing = 0;
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
@@ -202,6 +229,7 @@ for (const [k, d] of Object.entries(DIRS)) {
     const abs = path.join(SRC, d, f);
     let status;
     if (f.startsWith('~$')) status = '⏭ Word уақытша файлы (мазмұны жоқ)';
+    else if (replaced.has(md5(abs))) status = '🔁 ескі нұсқа, жаңасымен ауыстырылды';
     else {
       const site = usedHashes.get(md5(abs));
       const twin = !site && f.endsWith('.docx') ? usedTextHashes.get(await docxTextHash(abs)) : null;
@@ -227,5 +255,5 @@ const report = `# Материалдардың толықтық есебі
 ${rows.join('\n')}
 `;
 fs.writeFileSync(path.join(ROOT, 'CONTENT-REPORT.md'), report);
-console.log(`\nДайын: ${catalog.topics.length} тақырып. Қосылмаған файлдар: ${missing}. Есеп: CONTENT-REPORT.md`);
+console.log(`\nДайын: ${catalogs.map((c) => `${c.course.title} — ${c.topics.length} тақырып`).join('; ')}. Қосылмаған файлдар: ${missing}. Есеп: CONTENT-REPORT.md`);
 if (missing) process.exitCode = 2;

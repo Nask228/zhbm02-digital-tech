@@ -81,8 +81,6 @@ main { padding: 32px clamp(18px, 4vw, 56px) 96px; width: 100%; max-width: 1220px
 .side-links a { display: flex; align-items: center; gap: 10px; padding: 8px 10px; text-decoration: none; color: var(--text); font-weight: 500; font-size: 15px; }
 .side-links a:hover { background: var(--grid-soft); }
 .side-links a.active { color: var(--ink); box-shadow: inset 3px 0 0 var(--red); background: var(--grid-soft); }
-.side-module { margin: 0; padding: 14px 20px 6px; font-size: 13px; color: var(--muted); }
-.side-group ~ .side-module { margin-top: 10px; border-top: 1px solid var(--line); }
 .side-group summary {
   list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
   padding: 12px 20px 6px; font-weight: 650; font-size: 14.5px; color: var(--ink);
@@ -132,6 +130,7 @@ body[data-page='home'] main { max-width: 1480px; margin: 0 auto; }
 }
 .masthead h1 { padding: calc(var(--cell) * 2) calc(var(--cell) * 1.5) calc(var(--cell) * 1.5); display: grid; gap: 14px; align-content: end; }
 .mast-code { font-family: var(--display); font-weight: 700; font-size: clamp(64px, 10vw, 148px); line-height: 0.9; letter-spacing: -0.045em; color: var(--ink); }
+.mast-code.long { font-size: clamp(44px, 6.6vw, 104px); }
 .mast-title { font-family: var(--display); font-weight: 400; font-size: clamp(20px, 2.3vw, 30px); letter-spacing: -0.01em; color: var(--ink); }
 .mast-side {
   border-left: 2px solid var(--red); padding: calc(var(--cell) * 2) calc(var(--cell) * 1.5) calc(var(--cell) * 1.5);
@@ -140,10 +139,7 @@ body[data-page='home'] main { max-width: 1480px; margin: 0 auto; }
 .lead { font-size: 17.5px; line-height: 1.6; color: var(--text); max-width: 62ch; }
 .tally { font-size: 15px; color: var(--muted); }
 
-.mast-jump { display: flex; flex-wrap: wrap; gap: 8px; }
-.map-note { color: var(--muted); font-size: 15px; margin-bottom: 28px; }
-.map-note b { font-family: var(--display); font-weight: 600; font-size: 13px; color: var(--ink); }
-.map-wrap { margin-bottom: 64px; scroll-margin-top: 84px; }
+.map-wrap { margin-bottom: 64px; }
 .map-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 16px; }
 .map-head h2, .howto h2 { font-family: var(--display); font-weight: 600; font-size: 25px; letter-spacing: -0.015em; }
 .map-head p { color: var(--muted); font-size: 15px; max-width: 60ch; }
@@ -279,6 +275,7 @@ body[data-page='home'] main { max-width: 1480px; margin: 0 auto; }
 .table-wrap tbody tr:last-child > * { border-bottom: 0; }
 .prose .table-wrap tr:first-child > * { background: var(--grid-soft); font-weight: 650; color: var(--ink); }
 .prose .table-wrap p { margin: 0; }
+.prose .table-wrap td, .prose .table-wrap th { overflow-wrap: break-word; hyphens: manual; }
 
 /* PDF және презентация */
 .doc { border: 1px solid var(--line); margin-bottom: 22px; }

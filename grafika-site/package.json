@@ -1,0 +1,22 @@
+{
+  "name": "grafika-site",
+  "version": "1.0.0",
+  "description": "Графика және жобалау — оқу сайты",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check-links": "node scripts/check-links.mjs",
+    "verify": "vite build && node scripts/check-links.mjs"
+  },
+  "type": "module",
+  "devDependencies": {
+    "@fontsource-variable/golos-text": "^5.3.1",
+    "@fontsource-variable/unbounded": "^5.3.1",
+    "vite": "^8.4.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

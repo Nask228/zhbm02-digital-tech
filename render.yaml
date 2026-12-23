@@ -1,8 +1,34 @@
 # Render Blueprint: https://render.com/docs/blueprint-spec
 services:
+  # ЖБМ 02. Цифрлық технологиялар (репозиторий түбірі)
   - type: web
     name: zhbm02-digital-tech
     runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    buildFilter:
+      ignoredPaths:
+        - grafika-site/**
+    pullRequestPreviewsEnabled: false
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+    headers:
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable
+      - path: /files/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+
+  # Графика және жобалау (жеке сайт, grafika-site/ папкасы)
+  - type: web
+    name: grafika-zhobalau
+    runtime: static
+    rootDir: grafika-site
     buildCommand: npm ci && npm run build
     staticPublishPath: ./dist
     pullRequestPreviewsEnabled: false
