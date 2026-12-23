@@ -1,4 +1,4 @@
-// Бастапқы «ЖБМ 02» папкасынан материалдарды сайтқа импорттау.
+// Бастапқы «ЖБМ 02» және «Графика» папкаларынан материалдарды сайтқа импорттау.
 // Іске қосу (тек жергілікті компьютерде): npm run import
 // Нәтиже: public/files/**, public/content/*.json, public/search-index.json, src/data/catalog.json, CONTENT-REPORT.md
 import fs from 'node:fs';
@@ -7,17 +7,21 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import mammoth from 'mammoth';
 import JSZip from 'jszip';
-import { COURSE, SECTIONS, TOPICS, EXTRA } from './manifest.mjs';
+import { COURSE, MODULES, SECTIONS, TOPICS, EXTRA } from './manifest.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = path.resolve(ROOT, process.env.SRC || '../ЖБМ 02');
-const DIRS = { L: 'лекция', P: 'презентация', V: 'ии видео' };
+const SRC = path.resolve(ROOT, process.env.SRC || '..');
+const DIRS = {
+  L: 'ЖБМ 02/лекция', P: 'ЖБМ 02/презентация', V: 'ЖБМ 02/ии видео',
+  GL: 'Графика/лекция', GP: 'Графика/презентация', GV: 'Графика/видео',
+};
 const PUB = path.join(ROOT, 'public');
 const OUT_FILES = path.join(PUB, 'files');
 const OUT_CONTENT = path.join(PUB, 'content');
 
-if (!fs.existsSync(SRC)) {
-  console.error(`Бастапқы папка табылмады: ${SRC}\nSRC айнымалысымен жолды көрсетіңіз.`);
+const lost = Object.values(DIRS).filter((d) => !fs.existsSync(path.join(SRC, d)));
+if (lost.length) {
+  console.error(`Бастапқы папкалар табылмады: ${lost.join(', ')} (${SRC})\nSRC айнымалысымен жолды көрсетіңіз.`);
   process.exit(1);
 }
 
@@ -61,6 +65,8 @@ async function docxToHtml(abs, imgDir, imgUrl) {
     .replace(/<a id="[^"]*"><\/a>/g, '')
     // Толығымен қалың қаріппен жазылған қысқа абзац — бөлім тақырыбы
     .replace(/<p><strong>([^<]{2,140})<\/strong><\/p>/g, '<h3>$1</h3>')
+    // Word-тың бет нөмірлі мазмұны керек емес: сайт мазмұнды өзі құрады
+    .replace(/<h3>МАЗМҰНЫ<\/h3>(?:<(p|h3)>[^<]*\t\d{1,3}<\/\1>)+/g, '')
     // Excel формулалары (=B2*C2, =СУММ(A1:A5)) — код ретінде
     .replace(/([\s>(«])(=[A-ZА-Я$][A-ZА-Я0-9$:;,.*+\/()-]{1,60})(?=[\s<,.;)»]|$)/g, '$1<code>$2</code>')
     .replace(/<p>(=[^<\s][^<]{0,80})<\/p>/g, '<p><code>$1</code></p>');
@@ -115,7 +121,7 @@ const usedHashes = new Map(); // md5 → сайттағы файл
 const usedTextHashes = new Map(); // docx мәтінінің хэші → сайттағы файл
 const docxTextHash = async (abs) =>
   crypto.createHash('md5').update((await mammoth.extractRawText({ path: abs })).value.replace(/\s+/g, ' ').trim()).digest('hex');
-const catalog = { course: COURSE, sections: SECTIONS, topics: [], extra: [] };
+const catalog = { course: COURSE, modules: MODULES, sections: SECTIONS, topics: [], extra: [] };
 const searchIndex = [];
 
 async function processItem(item, slug, section, idx, content, textParts) {
@@ -182,6 +188,15 @@ fs.writeFileSync(path.join(PUB, 'search-index.json'), JSON.stringify(searchIndex
 // ── Толықтық есебі: әр бастапқы файл сайтта бар ма (немесе оның дәл көшірмесі)
 const rows = [];
 let missing = 0;
+const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+const known = new Set(Object.entries(DIRS).flatMap(([k, d]) => listings[k].map((f) => path.join(SRC, d, f))));
+for (const top of new Set(Object.values(DIRS).map((d) => d.split('/')[0]))) {
+  for (const f of walk(path.join(SRC, top))) {
+    if (known.has(f)) continue;
+    rows.push(`| ${path.relative(SRC, f)} | ❌ САЙТҚА ҚОСЫЛМАҒАН (белгісіз ішкі папка) |`);
+    missing++;
+  }
+}
 for (const [k, d] of Object.entries(DIRS)) {
   for (const f of listings[k]) {
     const abs = path.join(SRC, d, f);
@@ -202,7 +217,7 @@ for (const [k, d] of Object.entries(DIRS)) {
 }
 const report = `# Материалдардың толықтық есебі
 
-Бастапқы папка: \`ЖБМ 02\`. Әр файл үшін сайттағы орны көрсетілген.
+Бастапқы папкалар: \`ЖБМ 02\`, \`Графика\`. Әр файл үшін сайттағы орны көрсетілген.
 Бірдей файлдар (MD5 хэші сәйкес) сайтқа бір рет қана қосылады.
 
 Қосылмаған файлдар саны: **${missing}**

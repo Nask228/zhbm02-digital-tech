@@ -4,7 +4,7 @@ import './style.css';
 import catalog from './data/catalog.json';
 import { icon } from './icons.js';
 
-const { course, sections, topics, extra } = catalog;
+const { course, modules, sections, topics, extra } = catalog;
 const $ = (sel, el = document) => el.querySelector(sel);
 const main = $('#main');
 const sidebar = $('#sidebar');
@@ -18,7 +18,7 @@ const TYPES = {
 };
 
 // Курс картасы: бөлімдер — бағандар (A, B, C…), тақырыптар — жолдар (1, 2, 3…)
-const LETTERS = 'ABCDEFGHIJ';
+const LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 sections.forEach((s, i) => (s.letter = LETTERS[i]));
 const sectionById = Object.fromEntries(sections.map((s) => [s.id, s]));
 const topicsOf = (id) => topics.filter((t) => t.section === id);
@@ -28,7 +28,9 @@ topics.forEach((t) => {
   t.addr = `${s.letter}${t.row}`;
 });
 const topicBySlug = Object.fromEntries(topics.map((t) => [t.slug, t]));
-const maxRows = Math.max(...sections.map((s) => topicsOf(s.id).length));
+const sectionsOf = (id) => sections.filter((s) => s.module === id);
+const moduleOf = (s) => modules.find((m) => m.id === s.module);
+const range = (m) => sectionsOf(m.id).map((s) => s.letter).filter((_, i, a) => !i || i === a.length - 1).join('–');
 
 const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const fold = (s = '') => s.normalize('NFC').toLowerCase().replace(/ё/g, 'е');
@@ -43,7 +45,7 @@ $('#menuBtn').innerHTML = icon('menu');
 $('#fxIcon').innerHTML = icon('search') + '<span class="sr-only">Іздеу</span>';
 
 function setPage({ title, addr = '', mode = '' }) {
-  document.title = title ? `${title} — ЖБМ 02` : course.title;
+  document.title = title ? `${title} — ${course.title}` : course.title;
   nameBox.textContent = addr;
   nameBox.dataset.addr = addr;
   document.body.dataset.page = mode;
@@ -56,7 +58,9 @@ function renderSidebar() {
       <a href="#/" data-nav="home">${icon('home')} Курс картасы</a>
       <a href="#/materials" data-nav="materials">${icon('folder')} Барлық файлдар</a>
     </div>
-    ${sections
+    ${modules
+      .map(
+        (m) => `<p class="side-module">${esc(m.title)}</p>${sectionsOf(m.id)
       .map(
         (s) => `
       <details class="side-group" open>
@@ -65,6 +69,8 @@ function renderSidebar() {
           .map((t) => `<li><a href="#/topic/${t.slug}" data-nav="topic:${t.slug}"><span class="addr">${t.addr}</span><span>${esc(t.title)}</span></a></li>`)
           .join('')}</ol>
       </details>`,
+      )
+      .join('')}`,
       )
       .join('')}`;
 }
@@ -120,14 +126,12 @@ const topicRow = (t, body = '', hl = '') => `
   </li>`;
 
 // ───────────────── Басты бет: курс картасы
-function renderHome() {
-  setPage({ addr: 'A1', mode: 'home' });
-  markActive('home');
-  const cells = [];
-  // Баған тақырыптары
-  cells.push(`<div class="cell corner" style="grid-column:1;grid-row:1" aria-hidden="true"></div>`);
+function courseMap(m) {
+  const cols = sectionsOf(m.id);
+  const maxRows = Math.max(...cols.map((s) => topicsOf(s.id).length));
+  const cells = [`<div class="cell corner" style="grid-column:1;grid-row:1" aria-hidden="true"></div>`];
   for (let r = 1; r <= maxRows; r++) cells.push(`<div class="cell rowno" style="grid-column:1;grid-row:${r + 1}" aria-hidden="true">${r}</div>`);
-  sections.forEach((s, c) => {
+  cols.forEach((s, c) => {
     cells.push(`<a class="cell colhead" href="#/section/${s.id}" style="grid-column:${c + 2};grid-row:1" data-addr="${s.letter}">
       <span class="col-letter">${s.letter}</span><span class="colhead-title">${esc(s.title)}</span></a>`);
     const list = topicsOf(s.id);
@@ -144,45 +148,56 @@ function renderHome() {
       );
     }
   });
+  const count = cols.reduce((n, s) => n + topicsOf(s.id).length, 0);
+  return `<section class="map-wrap" id="map-${m.id}" aria-labelledby="mapTitle-${m.id}">
+      <div class="map-head">
+        <h2 id="mapTitle-${m.id}">${esc(m.title)}</h2>
+        <p>${range(m)} бағандары, ${count} тақырып</p>
+      </div>
+      <div class="map-scroll">
+        <div class="map" style="--cols:${cols.length};--rows:${maxRows}">${cells.join('')}</div>
+      </div>
+    </section>`;
+}
+
+function renderHome() {
+  setPage({ addr: 'A1', mode: 'home' });
+  markActive('home');
 
   main.innerHTML = `
     <section class="masthead">
-      <h1><span class="mast-code">ЖБМ 02</span><span class="mast-title">Цифрлық технологиялар</span></h1>
+      <h1><span class="mast-code">ЖБМ 02</span><span class="mast-title">Цифрлық технологиялар және графика</span></h1>
       <div class="mast-side">
         <p class="lead">${esc(course.subtitle)}</p>
         <p class="tally">${topics.length} тақырып, ${countType('lecture') + countType('pdf')} дәріс пен құжат, ${countType('video') + extra.length} бейнесабақ және ${countType('pptx')} презентация.</p>
+        <p class="mast-jump">${modules.map((m) => `<button class="btn" type="button" data-map="${m.id}">${esc(m.short)}<small>${range(m)}</small></button>`).join('')}</p>
       </div>
     </section>
 
-    <section class="map-wrap" aria-labelledby="mapTitle">
-      <div class="map-head">
-        <h2 id="mapTitle">Курс картасы</h2>
-        <p>Әр бөлім — жеке баған, әр тақырыптың өз мекенжайы бар: <b>B5</b> — екінші бөлімнің бесінші тақырыбы.</p>
-      </div>
-      <div class="map-scroll">
-        <div class="map" style="--cols:${sections.length};--rows:${maxRows}">${cells.join('')}</div>
-      </div>
-    </section>
+    <p class="map-note">Әр бөлім — жеке баған, әр тақырыптың өз мекенжайы бар: <b>B5</b> — екінші бөлімнің бесінші тақырыбы.</p>
+    ${modules.map(courseMap).join('')}
 
     <section class="howto" aria-labelledby="howTitle">
       <h2 id="howTitle">Тақырыпты қалай оқимыз</h2>
       <ol>
-        <li><b>Бейнесабақты көріңіз.</b> Әр тақырып қысқа бейнеден басталады.</li>
+        <li><b>Бейнесабақты көріңіз.</b> Бейнесі бар тақырып содан басталады.</li>
         <li><b>Дәрісті оқыңыз.</b> Ұзын дәрістің сол жағында мазмұны тұрады.</li>
         <li><b>Презентацияны қараңыз.</b> Слайд мәтіндері бетте, файлы жүктеуге дайын.</li>
         <li><b>Өзіңізді тексеріңіз.</b> Кей дәрістердің соңында сұрақтар мен тест бар.</li>
       </ol>
     </section>`;
 
-  const map = $('.map');
-  map.addEventListener('pointerover', (e) => {
+  main.querySelectorAll('[data-map]').forEach((b) =>
+    b.addEventListener('click', () => document.getElementById(`map-${b.dataset.map}`).scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' })),
+  );
+  const showAddr = (e) => {
     const c = e.target.closest('[data-addr]');
     if (c) nameBox.textContent = c.dataset.addr;
-  });
-  map.addEventListener('pointerleave', () => (nameBox.textContent = nameBox.dataset.addr));
-  map.addEventListener('focusin', (e) => {
-    const c = e.target.closest('[data-addr]');
-    if (c) nameBox.textContent = c.dataset.addr;
+  };
+  main.querySelectorAll('.map').forEach((map) => {
+    map.addEventListener('pointerover', showAddr);
+    map.addEventListener('pointerleave', () => (nameBox.textContent = nameBox.dataset.addr));
+    map.addEventListener('focusin', showAddr);
   });
 }
 
@@ -246,7 +261,7 @@ async function renderTopic(slug, anchor) {
     <header class="page-head topic-head">
       <span class="big-addr" aria-hidden="true">${t.addr}</span>
       <div>
-        <p class="kicker">${esc(s.title)}, ${t.row}-тақырып</p>
+        <p class="kicker">${esc(moduleOf(s).short)}. ${esc(s.title)}, ${t.row}-тақырып</p>
         <h1>${esc(t.title)}</h1>
       </div>
     </header>
@@ -480,7 +495,9 @@ function renderSearch(params) {
     <form class="filters" id="filters">
       <label class="field grow"><span>Сөз немесе тіркес</span><input type="search" name="q" value="${esc(q)}" placeholder="Мысалы: ЭЦҚ, формула, нейрон" /></label>
       <label class="field"><span>Бөлім</span><select name="section"><option value="">Барлық бөлімдер</option>
-        ${sections.map((s) => `<option value="${s.id}" ${s.id === sec ? 'selected' : ''}>${s.letter}. ${esc(s.title)}</option>`).join('')}</select></label>
+        ${modules
+          .map((m) => `<optgroup label="${esc(m.title)}">${sectionsOf(m.id).map((s) => `<option value="${s.id}" ${s.id === sec ? 'selected' : ''}>${s.letter}. ${esc(s.title)}</option>`).join('')}</optgroup>`)
+          .join('')}</select></label>
       <label class="field"><span>Материал</span><select name="type"><option value="">Кез келген</option>
         ${Object.entries(TYPES).map(([k, v]) => `<option value="${k}" ${k === type ? 'selected' : ''}>${v.plural}</option>`).join('')}</select></label>
     </form>
